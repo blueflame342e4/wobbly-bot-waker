@@ -1,0 +1,48 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+const redis = require('redis');
+const { MongoClient } = require('mongodb');
+const mysql = require('mysql2/promise');
+const { Client: PgClient } = require('pg');
+
+const TOKEN = 'MTQxMjQ1ODcwMTc2NzU3Nzc3Mg.GproDG.0Qv7wVV1GuUGkxJSbMm7fa3Uw0kKjQ7qWrFoJQ';
+const CHANNEL_ID = '1405168972080484422';
+
+// Discord client
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages]
+});
+
+// Redis client
+const redisClient = redis.createClient({
+  url: 'redis://localhost:6379' // change if needed
+});
+
+// MongoDB client
+const mongoClient = new MongoClient('mongodb://localhost:27017'); // change if needed
+
+// MySQL connection config
+const mysqlConfig = {
+  host: 'localhost',
+  user: 'root',
+  password: 'your_mysql_password',
+  database: 'your_mysql_db'
+};
+
+// PostgreSQL client config
+const pgClient = new PgClient({
+  user: 'postgres',
+  host: 'localhost',
+  database: 'your_pg_db',
+  password: 'your_pg_password',
+  port: 5432,
+});
+
+async function initDatabases() {
+  try {
+    await redisClient.connect();
+    console.log('Redis connected');
+
+    await mongoClient.connect();
+    console.log('MongoDB connected');
+
+    const mysqlConnection = await mysql.createConnection(mysqlConfig
